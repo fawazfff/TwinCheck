@@ -4,7 +4,7 @@
 
 Anyone can make a Montra Composite and call it anything. Two baskets can both say Elon and hold completely different tokens. TwinCheck shows every basket sharing a name, who made it, when, what is inside, and which one Montra itself made.
 
-Live: https://twincheck.vercel.app
+Live: https://twincheck-eight.vercel.app
 
 ## One minute demo
 

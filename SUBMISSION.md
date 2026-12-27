@@ -18,7 +18,7 @@ Paste a name, a symbol, a link someone sent you, or a full address. Copy a check
 It is read only. No wallet, nothing to sign, no real money needed to demo it.
 
 ## Links
-- Live app: https://twincheck.vercel.app
+- Live app: https://twincheck-eight.vercel.app
 - GitHub: https://github.com/fawazfff/TwinCheck
 
 ## Why it is different from my other entry
@@ -31,4 +31,4 @@ Anyone can make a @MontraXYZ Composite and call it anything. Dowser has 4 basket
 
 I built TwinCheck: paste a name or link, see every twin, who made it, what is inside, and which one Montra itself made. Verified onchain on Elysium.
 
-https://twincheck.vercel.app
+https://twincheck-eight.vercel.app
