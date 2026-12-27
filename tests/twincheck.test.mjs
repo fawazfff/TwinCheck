@@ -8,3 +8,5 @@ test("official beats older and richer twin",()=>{assert.equal(verdict([B,A]).add
 test("fingerprint differs by recipe",()=>{assert.notEqual(fingerprint(A),fingerprint(B))});
 test("address search finds its twin group",()=>{const list=[A,B,C];const g=groupTwins(list);assert.equal(searchGroups(g,"https://x/c/"+B.address,list)[0].items.length,2)});
 test("extract address",()=>{assert.equal(extractAddress("see "+A.address),A.address)});
+test("exact name beats partial matches",()=>{const D={...C,address:"0x"+"d".repeat(40),name:"MONTRA NVIDIA BEDROCK",symbol:"MNB"};const E={...C,address:"0x"+"e".repeat(40),name:"Bedrock",symbol:"BEDROCK",byMontra:true};const list=[D,E];const g=groupTwins(list);const r=searchGroups(g,"Bedrock",list);assert.equal(r.length,1);assert.equal(r[0].name,"Bedrock")});
+test("verdict plain words single montra and twins",()=>{assert.match(verdict([{...A}]).why,/No twin/);assert.match(verdict([A,B]).why,/Montra team made this one/);assert.equal(verdict([{...C}]).label,"Only one with this name")});

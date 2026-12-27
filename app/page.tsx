@@ -9,6 +9,15 @@ type Comp = { address: string; name: string; symbol: string; nameShared: boolean
 const short = (a: string) => a ? a.slice(0, 6) + "..." + a.slice(-4) : "?";
 const money = (n: number | null) => n == null ? "not priced" : "$" + n.toLocaleString(undefined, { maximumFractionDigits: n < 100 ? 2 : 0 });
 const date = (t: number) => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+const initials = (n: string) => n.replace(/[^A-Za-z0-9 ]/g, "").split(" ").filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase() || "?";
+const proxied = (u: string | null) => u ? "/api/img?u=" + encodeURIComponent(u) : null;
+const compImage = (c: Comp) => proxied(c.imageUrl || c.legs.find(l => l.imageUrl)?.imageUrl || null);
+function CompIcon({ c, size = 44 }: { c: Comp; size?: number }) {
+  const [bad, setBad] = useState(false);
+  const src = compImage(c);
+  if (src && !bad) return <img className="compicon" src={src} alt={c.name + " logo"} width={size} height={size} loading="lazy" onError={() => setBad(true)} />;
+  return <span className="compicon fallback" style={{ width: size, height: size, fontSize: size * 0.36 }} aria-label={c.name + " initials"}>{initials(c.name)}</span>;
+}
 
 export default function Home() {
   const [list, setList] = useState<Comp[]>([]);
@@ -36,6 +45,9 @@ export default function Home() {
   function copy(text: string, label: string) {
     navigator.clipboard?.writeText(text).then(() => { setCopied(label); setTimeout(() => setCopied(""), 2000); });
   }
+  function goResults() { setTimeout(() => document.getElementById("results")?.scrollIntoView({ behavior: "smooth", block: "start" }), 60); }
+  function runSearch(name: string) { setQ(name); goResults(); }
+  const hanging = list.filter(c => c.imageUrl).slice(0, 7);
   function share(name: string) {
     copy(location.origin + "/?q=" + encodeURIComponent(name), "share-" + name);
   }
@@ -43,29 +55,40 @@ export default function Home() {
   return (
     <main>
       <header className="top"><nav className="pillnav">
-        <a className="brand" href="/"><span className="logo">◐</span>TwinCheck</a>
-        <span className="navlinks"><a href="#check">Check</a><a href="#twins">Twins</a><a href="#how">How it works</a></span>
+        <a className="brand" href="/"><img className="logoimg" src="/logo.svg" alt="TwinCheck logo" width={36} height={36} />TwinCheck</a>
+        <span className="navlinks"><a href="#check">Check</a><a href="#twins">Twins</a><a href="/how-it-works">How it works</a></span>
         <a className="cta" href="#check">Check a basket ›</a>
       </nav></header>
 
       <section className="hero" id="check">
-        <div className="hang" aria-hidden="true">
-          <span className="tile t1">◐</span><span className="tile t2">✦</span><span className="tile t3">⬢</span><span className="tile t4">↗</span><span className="tile t5">＋</span><span className="tile t6">◉</span><span className="tile t7">❧</span>
+        <div className="hang">
+          {hanging.map((c, i) => (
+            <button key={c.address} className={"tile tilebtn t" + (i + 1)} onClick={() => runSearch(c.name)} title={"Check " + c.name} aria-label={"Check " + c.name}>
+              <img src={proxied(c.imageUrl) || ""} alt={c.name + " Composite logo"} loading="lazy" />
+            </button>
+          ))}
         </div>
         <p className="badge"><b>Live</b><i /> Montra Composites on Elysium</p>
         <h1>Same Name.<br /><span>Different Basket.</span></h1>
         <p className="lede">Anyone can make a Composite and call it anything. So two baskets can both say <b>Elon</b> and hold completely different tokens. Paste a name, a symbol, a link or an address. TwinCheck shows every twin and which one Montra itself made.</p>
-        <div className="search">
-          <input value={q} onChange={e => setQ(e.target.value)} placeholder="Try Elon, Megacap, or paste a Composite link" aria-label="Search by name, symbol, link or address" />
-          {q && <button onClick={() => setQ("")}>Clear</button>}
-        </div>
+        <form className="search" onSubmit={e => { e.preventDefault(); goResults(); }}>
+          <input value={q} onChange={e => setQ(e.target.value)} placeholder="Try Elon, Megacap, or paste a Composite link" aria-label="Search by name, symbol, link or address" enterKeyHint="search" />
+          {q && <button type="button" className="clearx" onClick={() => setQ("")} aria-label="Clear search">×</button>}
+          <button type="submit" className="checkbtn">Check</button>
+        </form>
+        <p className="searchhint">Type a name and press Enter, or tap an example. The clear × inside the box wipes it.</p>
         <div className="quick">
-          {["Elon", "Megacap", "Compute", "Bedrock"].map(n => <button key={n} onClick={() => setQ(n)}>{n}</button>)}
+          {["Elon", "Megacap", "Compute", "Bedrock", "Dowser"].map(n => <button key={n} onClick={() => runSearch(n)}>{n}</button>)}
         </div>
         {!loading && !err && <p className="stats">{list.length} live Composites checked. {twins.length} names are shared by more than one basket. No wallet needed, nothing to buy here.</p>}
         {loading && <p className="stats">Checking the live catalogue and verifying each basket onchain...</p>}
         {err && <p className="error">{err} <button onClick={() => location.reload()}>Retry</button></p>}
-        {!loading && !err && <div className="wallets">{twins.slice(0,4).map((g:any,i:number)=>(<button className="wallet" key={g.key} onClick={()=>setQ(g.name)}><span className="wtop"><i className={"dot d"+i}/><i className="wdot2">↗</i></span><b>{g.name}</b><small>{g.items.length} baskets, one name</small></button>))}</div>}
+        {!loading && !err && twins.length > 0 && (
+          <div className="examples">
+            <p className="exampleslabel">Examples. Twins found live: {twins.length} shared names. Tap any one to run the check.</p>
+            <div className="wallets">{twins.map((g:any)=>(<button className="wallet" key={g.key} onClick={()=>runSearch(g.name)}><span className="wtop"><CompIcon c={g.items[0]} size={40} /><i className="wdot2">↗</i></span><b>{g.name}</b><small>{g.items.length} baskets, one name. Tap to check.</small></button>))}</div>
+          </div>
+        )}
       </section>
 
       {!q && !loading && !err && (
@@ -74,6 +97,7 @@ export default function Home() {
           <button className="ghost" onClick={() => setShowAll(!showAll)}>{showAll ? "Show only twins" : "Show every basket"}</button>
         </div>
       )}
+      <div id="results" />
       {q && !loading && shown.length === 0 && <p className="empty">No basket matches that. Check the spelling, or paste the full address from the link someone sent you.</p>}
 
       {shown.map((g: any) => {
@@ -81,10 +105,10 @@ export default function Home() {
         return (
           <section className="group" key={g.key}>
             <div className="grouphead">
-              <h2>{g.name} {g.items.length > 1 && <span className="twinbadge">{g.items.length} baskets, one name</span>}</h2>
+              <h2 className="grouptitle"><CompIcon c={g.items[0]} size={42} />{g.name} {g.items.length > 1 ? <span className="twinbadge">{g.items.length} baskets, one name</span> : <span className="twinbadge ok">Only one, no twin</span>}</h2>
               <button className="ghost" onClick={() => share(g.name)}>{copied === "share-" + g.name ? "Link copied" : "Copy check link"}</button>
             </div>
-            {v && <p className="verdict"><b>{v.label}:</b> {v.why}</p>}
+            {v && <div className="verdict"><p><b>Verdict: {v.label}.</b> {v.why}</p><a href="/how-it-works">What do these stamps mean?</a></div>}
             <div className="cards">
               {g.items.map((c: Comp) => {
                 const isPick = v && v.address === c.address;
@@ -92,7 +116,7 @@ export default function Home() {
                   <article className={"card" + (isPick ? " pick" : "")} key={c.address}>
                     {isPick && <span className="stamp">{v.label}</span>}
                     {!isPick && g.items.length > 1 && <span className="stamp dim">Same name only</span>}
-                    <h3>{c.name} <span>{c.symbol}</span></h3>
+                    <h3 className="cardtitle"><CompIcon c={c} size={40} /><span className="cardname">{c.name} <small>{c.symbol}</small></span></h3>
                     <button className="addr" onClick={() => copy(c.address, c.address)} title="Copy address">{short(c.address)} {copied === c.address ? "copied" : "copy"}</button>
                     <dl>
                       <div><dt>Made by</dt><dd>{c.byMontra ? "Montra itself" : short(c.creator || "")}</dd></div>
@@ -104,7 +128,7 @@ export default function Home() {
                       <div><dt>Factory check</dt><dd>{c.factoryVerified === true ? "Verified onchain" : c.factoryVerified === false ? "Not from the factory" : "Could not check"}</dd></div>
                       <div><dt>Recipe print</dt><dd className="mono">{fingerprint(c)}</dd></div>
                     </dl>
-                    <p className="inside">Inside: {c.legs.map(l => l.symbol + " " + Math.round((l.weightBps || 0) / 100) + "%").join(", ") || "unknown"}</p>
+                    <p className="inside">Inside: {c.legs.length ? c.legs.map(l => <span className="legchip" key={l.address}>{l.imageUrl && <img src={proxied(l.imageUrl) || ""} alt="" width={16} height={16} loading="lazy" />}{l.symbol} {Math.round((l.weightBps || 0) / 100)}%</span>) : "unknown"}</p>
                     {c.barred && <p className="warn">Montra flags this basket as barred. Do not buy it.</p>}
                     <a className="open" href={"https://composites.montramarkets.xyz/c/" + c.address} target="_blank" rel="noreferrer">Open on Montra</a>
                   </article>
@@ -115,17 +139,12 @@ export default function Home() {
         );
       })}
 
-      <section className="how" id="how">
+      <section className="how">
         <h2>How the check works</h2>
-        <ol>
-          <li><b>Name proves nothing.</b> The factory lets anyone pick any name, so we group every basket that shares one.</li>
-          <li><b>Recipe cannot change.</b> Each basket holds a fixed mix forever. The recipe print is built from its tokens, weights and claim mask, so twins never match.</li>
-          <li><b>Montra marks its own.</b> If Montra made one of the twins, that is the one we stamp. If not, the earliest basket is the original and the rest copied the name.</li>
-          <li><b>Verified onchain.</b> Every address is checked against the Composite factory on Elysium, chain 99901, before it is shown as verified.</li>
-        </ol>
-        <p className="fine">TwinCheck is a read only checker. It cannot buy, sell or move anything, and it never asks for a wallet. Data comes from Montra's public catalogue plus live reads from Elysium. Always confirm the address before you buy. Built for the Montra Composites competition.</p>
+        <p className="howlede">A name proves nothing, because anyone can pick any name. TwinCheck groups every basket with the same name, shows who made each one and what is inside, then stamps the real one.</p>
+        <a className="howbtn" href="/how-it-works">Read how it works ›</a>
       </section>
-      <footer>TwinCheck. Same name. Different basket.</footer>
+      <footer><img className="logoimg small" src="/logo.svg" alt="TwinCheck logo" width={26} height={26} /> TwinCheck. Same name. Different basket. <a href="/how-it-works">How it works</a></footer>
     </main>
   );
 }

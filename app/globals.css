@@ -52,3 +52,29 @@ dl{margin:16px 0}dl div{display:flex;justify-content:space-between;gap:16px;bord
 .fine{color:#999;line-height:1.6;font-size:14.5px}footer{margin-top:34px;text-align:center;color:#888;font-size:14px}
 @media(max-width:760px){.navlinks{display:none}.hero{padding-top:70px}.tile{display:none}.t3{display:grid;width:38px;height:38px;top:6px}.wallets{grid-template-columns:repeat(2,1fr)}.how{padding:28px}.group{padding:20px}.card h3{padding-right:0;margin-top:34px}}
 @media(max-width:440px){.wallets{grid-template-columns:1fr 1fr;gap:10px}.wallet{padding:14px}.search{border-radius:22px}.brand{font-size:17px}}
+.logoimg{border-radius:10px;display:block}.logoimg.small{display:inline-block;vertical-align:-7px;border-radius:7px;margin-right:4px}
+.tilebtn{border:none;cursor:pointer;padding:0;background:#fff;overflow:hidden}.tilebtn img{width:100%;height:100%;object-fit:cover;display:block;border-radius:13px}
+.tilebtn:hover{transform:translateY(-3px)}
+.compicon{border-radius:12px;object-fit:cover;display:inline-grid;place-items:center;flex:none;background:#eef4ff}
+.compicon.fallback{background:#0057ff;color:#fff;font-weight:750}
+.search .clearx{background:#efefed;color:#333;width:40px;height:40px;border-radius:50%;padding:0;font-size:20px;line-height:1;align-self:center;flex:none}
+.search .clearx:hover{background:#ddd}
+.search .checkbtn{flex:none}.searchhint{font-size:13.5px;color:#999;margin:8px 0 12px;position:relative}
+#results{scroll-margin-top:110px}
+.grouptitle{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.twinbadge.ok{background:#e7f8ee;color:#0a7a3d}
+.verdict p{margin:0 0 6px}.verdict a{color:#0057ff;font-weight:650;font-size:14.5px;text-decoration:none}.verdict a:hover{text-decoration:underline}
+.cardtitle{display:flex;align-items:center;gap:12px}.cardname small{font-size:14px;color:#888;font-weight:600}
+.legchip{display:inline-flex;align-items:center;gap:5px;background:#f2f2f0;border-radius:999px;padding:3px 10px 3px 5px;margin:0 5px 6px 0;font-size:13.5px;font-weight:600;color:#333}
+.legchip img{border-radius:50%;object-fit:cover}
+.howlede{font-size:17.5px;line-height:1.6;color:#ddd;max-width:720px}
+.howbtn{display:inline-block;background:#0057ff;color:#fff;text-decoration:none;font-weight:650;padding:13px 22px;border-radius:999px;margin-top:10px}
+.howbtn:hover{background:#c6f542;color:#111}
+.howhero{text-align:center;padding:80px 0 40px}.howhero h1{font-size:clamp(42px,6vw,68px);letter-spacing:-.04em;margin:0 0 20px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:20px 0 10px}
+.steps article{background:#fff;border:1px solid #e9e9e6;border-radius:22px;padding:24px;box-shadow:0 12px 34px rgba(0,0,0,.045)}
+.steps span{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#0057ff;color:#fff;font-weight:750;margin-bottom:14px}
+.steps h2{font-size:21px;letter-spacing:-.02em;margin:0 0 8px}.steps p{color:#555;line-height:1.6;margin:0;font-size:15.5px}
+footer a{color:#0057ff;text-decoration:none;font-weight:600}
+@media(max-width:760px){.search .checkbtn{padding:0 16px}.howhero{padding-top:56px}}
+.examples{margin-top:52px;position:relative}.examples .wallets{margin-top:16px}.exampleslabel{font-size:15px;font-weight:650;color:#333;margin:0}
