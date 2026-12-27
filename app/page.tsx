@@ -42,13 +42,18 @@ export default function Home() {
 
   return (
     <main>
-      <header className="top">
-        <a className="brand" href="/"><span className="rings"><i /><i /></span>TwinCheck</a>
-        <span className="topnote">Montra Composites on Elysium</span>
-      </header>
+      <header className="top"><nav className="pillnav">
+        <a className="brand" href="/"><span className="logo">◐</span>TwinCheck</a>
+        <span className="navlinks"><a href="#check">Check</a><a href="#twins">Twins</a><a href="#how">How it works</a></span>
+        <a className="cta" href="#check">Check a basket ›</a>
+      </nav></header>
 
-      <section className="hero">
-        <h1>Same name.<br />Different basket.</h1>
+      <section className="hero" id="check">
+        <div className="hang" aria-hidden="true">
+          <span className="tile t1">◐</span><span className="tile t2">✦</span><span className="tile t3">⬢</span><span className="tile t4">↗</span><span className="tile t5">＋</span><span className="tile t6">◉</span><span className="tile t7">❧</span>
+        </div>
+        <p className="badge"><b>Live</b><i /> Montra Composites on Elysium</p>
+        <h1>Same Name.<br /><span>Different Basket.</span></h1>
         <p className="lede">Anyone can make a Composite and call it anything. So two baskets can both say <b>Elon</b> and hold completely different tokens. Paste a name, a symbol, a link or an address. TwinCheck shows every twin and which one Montra itself made.</p>
         <div className="search">
           <input value={q} onChange={e => setQ(e.target.value)} placeholder="Try Elon, Megacap, or paste a Composite link" aria-label="Search by name, symbol, link or address" />
@@ -60,10 +65,11 @@ export default function Home() {
         {!loading && !err && <p className="stats">{list.length} live Composites checked. {twins.length} names are shared by more than one basket. No wallet needed, nothing to buy here.</p>}
         {loading && <p className="stats">Checking the live catalogue and verifying each basket onchain...</p>}
         {err && <p className="error">{err} <button onClick={() => location.reload()}>Retry</button></p>}
+        {!loading && !err && <div className="wallets">{twins.slice(0,4).map((g:any,i:number)=>(<button className="wallet" key={g.key} onClick={()=>setQ(g.name)}><span className="wtop"><i className={"dot d"+i}/><i className="wdot2">↗</i></span><b>{g.name}</b><small>{g.items.length} baskets, one name</small></button>))}</div>}
       </section>
 
       {!q && !loading && !err && (
-        <div className="sectionhead">
+        <div className="sectionhead" id="twins">
           <h2>{showAll ? "Every basket" : "Names with twins"}</h2>
           <button className="ghost" onClick={() => setShowAll(!showAll)}>{showAll ? "Show only twins" : "Show every basket"}</button>
         </div>
@@ -109,7 +115,7 @@ export default function Home() {
         );
       })}
 
-      <section className="how">
+      <section className="how" id="how">
         <h2>How the check works</h2>
         <ol>
           <li><b>Name proves nothing.</b> The factory lets anyone pick any name, so we group every basket that shares one.</li>
