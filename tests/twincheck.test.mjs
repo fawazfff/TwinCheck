@@ -1,0 +1,10 @@
+import test from "node:test";import assert from "node:assert/strict";
+import {groupTwins,verdict,fingerprint,searchGroups,extractAddress} from "../lib/twincheck.mjs";
+const A={address:"0x"+"a".repeat(40),name:"Elon",symbol:"ELON",byMontra:true,createdAt:2,heldUsd:10,legs:[{address:"0x"+"1".repeat(40),weightBps:5000}]};
+const B={address:"0x"+"b".repeat(40),name:" elon ",symbol:"ELON2",byMontra:false,createdAt:1,heldUsd:999,legs:[{address:"0x"+"2".repeat(40),weightBps:5000}]};
+const C={address:"0x"+"c".repeat(40),name:"Solo",symbol:"SOLO",byMontra:false,createdAt:3,heldUsd:1,legs:[]};
+test("groups same names ignoring case and spaces",()=>{const g=groupTwins([A,B,C]);assert.equal(g[0].items.length,2)});
+test("official beats older and richer twin",()=>{assert.equal(verdict([B,A]).address,A.address)});
+test("fingerprint differs by recipe",()=>{assert.notEqual(fingerprint(A),fingerprint(B))});
+test("address search finds its twin group",()=>{const list=[A,B,C];const g=groupTwins(list);assert.equal(searchGroups(g,"https://x/c/"+B.address,list)[0].items.length,2)});
+test("extract address",()=>{assert.equal(extractAddress("see "+A.address),A.address)});
