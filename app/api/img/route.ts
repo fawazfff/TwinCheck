@@ -9,6 +9,6 @@ export async function GET(req: Request) {
   try {
     const r = await fetch(target, { signal: AbortSignal.timeout(8000) });
     if (!r.ok || !r.body) return NextResponse.json({ error: "upstream " + r.status }, { status: 502 });
-    return new NextResponse(r.body, { headers: { "content-type": r.headers.get("content-type") || "image/png", "cache-control": "public, max-age=86400" } });
+    return new NextResponse(r.body, { headers: { "content-type": r.headers.get("content-type") || "image/png", "cache-control": "public, max-age=31536000, s-maxage=31536000, immutable", "cdn-cache-control": "public, s-maxage=31536000, immutable" } });
   } catch { return NextResponse.json({ error: "fetch failed" }, { status: 502 }); }
 }

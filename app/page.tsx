@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 // @ts-ignore plain mjs helpers, tested in tests/
 import { groupTwins, verdict, fingerprint, searchGroups } from "../lib/twincheck.mjs";
 
@@ -10,12 +11,12 @@ const short = (a: string) => a ? a.slice(0, 6) + "..." + a.slice(-4) : "?";
 const money = (n: number | null) => n == null ? "not priced" : "$" + n.toLocaleString(undefined, { maximumFractionDigits: n < 100 ? 2 : 0 });
 const date = (t: number) => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 const initials = (n: string) => n.replace(/[^A-Za-z0-9 ]/g, "").split(" ").filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase() || "?";
-const proxied = (u: string | null) => u ? "/api/img?u=" + encodeURIComponent(u) : null;
+const proxied = (u: string | null) => u; // direct Montra URL, Next optimizer resizes and CDN caches it
 const compImage = (c: Comp) => proxied(c.imageUrl || c.legs.find(l => l.imageUrl)?.imageUrl || null);
 function CompIcon({ c, size = 44 }: { c: Comp; size?: number }) {
   const [bad, setBad] = useState(false);
   const src = compImage(c);
-  if (src && !bad) return <img className="compicon" src={src} alt={c.name + " logo"} width={size} height={size} loading="lazy" onError={() => setBad(true)} />;
+  if (src && !bad) return <Image className="compicon" src={src} alt={c.name + " logo"} width={size} height={size} sizes={size + "px"} loading="lazy" onError={() => setBad(true)} />;
   return <span className="compicon fallback" style={{ width: size, height: size, fontSize: size * 0.36 }} aria-label={c.name + " initials"}>{initials(c.name)}</span>;
 }
 
@@ -64,7 +65,7 @@ export default function Home() {
         <div className="hang">
           {hanging.map((c, i) => (
             <button key={c.address} className={"tile tilebtn t" + (i + 1)} onClick={() => runSearch(c.name)} title={"Check " + c.name} aria-label={"Check " + c.name}>
-              <img src={proxied(c.imageUrl) || ""} alt={c.name + " Composite logo"} loading="lazy" />
+              <Image src={c.imageUrl || ""} alt={c.name + " Composite logo"} width={56} height={56} sizes="56px" loading="eager" fetchPriority="high" />
             </button>
           ))}
         </div>
@@ -128,7 +129,7 @@ export default function Home() {
                       <div><dt>Factory check</dt><dd>{c.factoryVerified === true ? "Verified onchain" : c.factoryVerified === false ? "Not from the factory" : "Could not check"}</dd></div>
                       <div><dt>Recipe print</dt><dd className="mono">{fingerprint(c)}</dd></div>
                     </dl>
-                    <p className="inside">Inside: {c.legs.length ? c.legs.map(l => <span className="legchip" key={l.address}>{l.imageUrl && <img src={proxied(l.imageUrl) || ""} alt="" width={16} height={16} loading="lazy" />}{l.symbol} {Math.round((l.weightBps || 0) / 100)}%</span>) : "unknown"}</p>
+                    <p className="inside">Inside: {c.legs.length ? c.legs.map(l => <span className="legchip" key={l.address}>{l.imageUrl && <Image src={l.imageUrl} alt="" width={16} height={16} sizes="16px" loading="lazy" />}{l.symbol} {Math.round((l.weightBps || 0) / 100)}%</span>) : "unknown"}</p>
                     {c.barred && <p className="warn">Montra flags this basket as barred. Do not buy it.</p>}
                     <a className="open" href={"https://composites.montramarkets.xyz/c/" + c.address} target="_blank" rel="noreferrer">Open on Montra</a>
                   </article>
