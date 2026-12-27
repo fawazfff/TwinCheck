@@ -78,3 +78,5 @@ dl{margin:16px 0}dl div{display:flex;justify-content:space-between;gap:16px;bord
 footer a{color:#0057ff;text-decoration:none;font-weight:600}
 @media(max-width:760px){.search .checkbtn{padding:0 16px}.howhero{padding-top:56px}}
 .examples{margin-top:52px;position:relative}.examples .wallets{margin-top:16px}.exampleslabel{font-size:15px;font-weight:650;color:#333;margin:0}
+
+.diffline{color:#234}.empty .quick{justify-content:center;margin-top:10px}
