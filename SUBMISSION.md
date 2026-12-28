@@ -9,7 +9,7 @@ TwinCheck
 Same name. Different basket. TwinCheck shows every Montra Composite sharing a name and which one Montra itself made.
 
 ## Description
-Anyone can make a Composite and call it anything, so a name proves nothing. Right now 59 Composites are live and 7 names are shared by more than one basket. Dowser alone has 4 baskets with that name, DeepFi has 3.
+Anyone can make a Composite and call it anything, so a name proves nothing. Right now 60 Composites are live and 7 names are shared by more than one basket. Dowser alone has 4 baskets with that name, DeepFi has 3.
 
 TwinCheck groups every twin side by side: who made it, when it was created, what tokens are inside and at what weights, how much is held, how many holders, whether a pool exists, and a recipe print that twins can never share. Each basket is verified onchain against the Composite factory on Elysium, chain 99901. If Montra made one of the twins, it is stamped Made by Montra. If not, the earliest basket is marked the original.
 

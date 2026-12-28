@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 export const metadata: Metadata = {
   title: "How TwinCheck works | Same name. Different basket.",
   description: "Type a name, see every Montra Composite twin, and learn what Made by Montra, The original, Same name only, recipe print and factory check mean.",
@@ -7,9 +8,9 @@ export default function HowItWorks() {
   return (
     <main>
       <header className="top"><nav className="pillnav">
-        <a className="brand" href="/"><img className="logoimg" src="/logo.svg" alt="TwinCheck logo" width={36} height={36} />TwinCheck</a>
-        <span className="navlinks"><a href="/">Check</a><a href="/how-it-works">How it works</a></span>
-        <a className="cta" href="/">Check a basket ›</a>
+        <Link className="brand" href="/">{/* eslint-disable-next-line @next/next/no-img-element */}<img className="logoimg" src="/logo.svg" alt="TwinCheck logo" width={36} height={36} />TwinCheck</Link>
+        <span className="navlinks"><Link href="/">Check</Link><Link href="/how-it-works">How it works</Link></span>
+        <Link className="cta" href="/">Check a basket ›</Link>
       </nav></header>
 
       <section className="howhero">
@@ -32,13 +33,13 @@ export default function HowItWorks() {
           <li><b>The original.</b> Montra made none of the twins, so the earliest basket wins. It came first. Later baskets copied the name, not the recipe.</li>
           <li><b>Same name only.</b> This basket uses the name but is not the Montra one and not the original. It can hold completely different tokens, so do not buy it by mistake.</li>
           <li><b>Only one, no twin.</b> Just one basket in the live catalogue has this exact name. The name is not being copied, but still check the address before you buy.</li>
-          <li><b>Recipe print.</b> A short code built from the tokens, weights and claim mask inside the basket. A basket recipe never changes, so twins never share a print. Different print, different basket.</li>
+          <li><b>Recipe print.</b> A short code built from the tokens, weights and claim mask inside the basket. A basket recipe never changes, so Different print, different basket. Same print means the insides really do match, so then the maker and address are what differ.</li>
           <li><b>Factory check.</b> We ask the Composite factory contract on Elysium, chain 99901, whether this address really came from the factory. Verified onchain means yes.</li>
         </ol>
         <p className="fine">TwinCheck is read only. It cannot buy, sell or move anything, and it never asks for a wallet. Data comes from Montra public catalogue plus live reads from Elysium. Built for the Montra Composites competition.</p>
-        <a className="howbtn" href="/?q=Dowser">Try it on Dowser, the name with four baskets ›</a>
+        <Link className="howbtn" href="/?q=Dowser">Try it on Dowser, the name with four baskets ›</Link>
       </section>
-      <footer><img className="logoimg small" src="/logo.svg" alt="TwinCheck logo" width={26} height={26} /> TwinCheck. Same name. Different basket. <a href="/">Back to the checker</a></footer>
+      <footer>{/* eslint-disable-next-line @next/next/no-img-element */}<img className="logoimg small" src="/logo.svg" alt="TwinCheck logo" width={26} height={26} /> TwinCheck. Same name. Different basket. <Link href="/">Back to the checker</Link></footer>
     </main>
   );
 }

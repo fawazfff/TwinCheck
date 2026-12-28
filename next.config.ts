@@ -3,7 +3,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "api.montramarkets.xyz", pathname: "/**", search: "" }],
+    remotePatterns: [{ protocol: "https", hostname: "api.montramarkets.xyz", pathname: "/**" }],
     formats: ["image/webp"],
     minimumCacheTTL: 31536000
   }
