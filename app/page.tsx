@@ -89,7 +89,7 @@ function HomeInner() {
       <header className="top"><nav className="pillnav">
         <Link className="brand" href="/">{/* eslint-disable-next-line @next/next/no-img-element */}<img className="logoimg" src="/logo.svg" alt="TwinCheck logo" width={36} height={36} />TwinCheck</Link>
         <span className="navlinks"><a href="#check">Check</a><a href="#twins">Twins</a><Link href="/how-it-works">How it works</Link></span>
-        <a className="cta" href="#check">Check a basket ›</a>
+        <a className="cta" href="#check">Check a basket</a>
       </nav></header>
 
       <section className="hero" id="check">
@@ -100,7 +100,6 @@ function HomeInner() {
             </button>
           ))}
         </div>
-        <p className="badge"><b>Live</b><i /> Montra Composites on Elysium</p>
         <h1>Same Name.<br /><span>Different Basket.</span></h1>
         <p className="lede">Anyone can make a Composite and call it anything. So two baskets can both say <b>Elon</b> and hold completely different tokens. Paste a name, a symbol, a link or an address. TwinCheck shows every twin and which one Montra itself made.</p>
         <form className="search" onSubmit={e => { e.preventDefault(); syncUrl(qt); goResults(); }}>
@@ -112,15 +111,15 @@ function HomeInner() {
         <div className="quick">
           {["Elon", "Megacap", "Compute", "Bedrock", "Dowser"].map(n => <button key={n} onClick={() => runSearch(n)}>{n}</button>)}
         </div>
-        {!loading && !err && <p className="stats">{list.length} live Composites checked{total != null && total > list.length ? " of " + total + " (catalogue page limit)" : ""}. {twins.length} names are shared by more than one basket. No wallet needed, nothing to buy here.</p>}
+        {!loading && !err && <p className="stats">{list.length} live Composites checked{total != null && total > list.length ? " of " + total + " (catalogue page limit)" : ""}. {twins.length} names are shared by more than one basket. You do not need a wallet to check, and there is nothing to buy here.</p>}
         {staleAt && !loading && !err && <p className="error">The live Montra catalogue is unreachable right now, so this is the last checked copy from {new Date(staleAt).toLocaleString("en-GB")}. Names and recipes do not change, but held amounts may be out of date. Refresh to retry live.</p>}
         {truncated && !loading && !err && <p className="error">Showing {list.length}{total != null ? " of " + total : ""} baskets. The catalogue is larger than one check can load, so a twin could be missing. Paste the full address to be sure.</p>}
         {loading && <p className="stats">Checking the live catalogue and verifying each basket onchain...</p>}
         {err && <p className="error">{err} <button className="retrybtn" onClick={() => location.reload()}>Retry</button></p>}
         {!loading && !err && twins.length > 0 && (
           <div className="examples">
-            <p className="exampleslabel">Examples. Twins found live: {twins.length} shared names. Tap any one to run the check.</p>
-            <div className="wallets">{twins.map((g:any)=>(<button className="wallet" key={g.key} onClick={()=>runSearch(g.name)}><span className="wtop"><CompIcon c={g.items[0]} size={40} /><i className="wdot2">↗</i></span><b>{g.name}</b><small>{g.items.length} baskets, one name. Tap to check.</small></button>))}</div>
+            <p className="exampleslabel">These {twins.length} names are each shared by more than one basket in the live catalogue. Tap any one to run the check on it.</p>
+            <div className="wallets">{twins.map((g:any)=>(<button className="wallet" key={g.key} onClick={()=>runSearch(g.name)}><span className="wtop"><CompIcon c={g.items[0]} size={40} /></span><b>{g.name}</b><small>{g.items.length} baskets share this name, so tap to check them.</small></button>))}</div>
           </div>
         )}
       </section>
@@ -185,7 +184,7 @@ function HomeInner() {
       <section className="how">
         <h2>How the check works</h2>
         <p className="howlede">A name proves nothing, because anyone can pick any name. TwinCheck groups every basket with the same name, shows who made each one and what is inside, then stamps the real one.</p>
-        <Link className="howbtn" href="/how-it-works">Read how it works ›</Link>
+        <Link className="howbtn" href="/how-it-works">Read how it works</Link>
       </section>
       <footer>{/* eslint-disable-next-line @next/next/no-img-element */}<img className="logoimg small" src="/logo.svg" alt="TwinCheck logo" width={26} height={26} /> TwinCheck. Same name. Different basket. <Link href="/how-it-works">How it works</Link></footer>
     </main>
